@@ -747,11 +747,23 @@ let map = null, carLayer = null;
 let streetsLayer = null, satelliteLayer = null, radarLayer = null, radarOn = true;
 let mapCtl = null, pickMode = false, pickMarker = null, pickBar = null;
 
+/* Default zoom is 11 (or 4 with no home pin). Mission Control passes ?zoom=9
+ * so the embed starts two levels farther out. User pan/zoom is left alone. */
+function defaultZoom() {
+  const z = parseInt(new URLSearchParams(location.search).get("zoom"), 10);
+  return (Number.isFinite(z) && z >= 2 && z <= 18) ? z : 11;
+}
+let autoFitMap = true;
+
 function initMap() {
   const hLat = store.homeLat, hLon = store.homeLon;
+  const z = defaultZoom();
   map = L.map("map").setView(
     (hLat !== null && hLon !== null) ? [hLat, hLon] : [39.5, -98.35],
-    (hLat !== null && hLon !== null) ? 11 : 4);
+    (hLat !== null && hLon !== null) ? z : 4);
+  map.on("dragstart zoomstart", (e) => {
+    if (e && e.originalEvent) autoFitMap = false;
+  });
   streetsLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -1057,9 +1069,10 @@ function renderMap(cars) {
     carLayer.addLayer(mk);
     bounds.push([it.lat, it.lon]);
   }
-  if (!pickMode) {
-    if (bounds.length > 1) map.fitBounds(bounds, { padding: [48, 48] });
-    else if (bounds.length === 1) map.setView(bounds[0], 11);
+  if (!pickMode && autoFitMap) {
+    const z = defaultZoom();
+    if (bounds.length > 1) map.fitBounds(bounds, { padding: [48, 48], maxZoom: z });
+    else if (bounds.length === 1) map.setView(bounds[0], z);
   }
 }
 
