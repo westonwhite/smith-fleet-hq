@@ -1,49 +1,197 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Robotaxi Tracker</title>
-<style>body{margin:0;background:#070b12;color:#e8eef7;font-family:system-ui}main{max-width:1100px;margin:auto;padding:20px}h1{margin:0}.sub{color:#93a4bb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.card{background:#101826;border:1px solid #22314a;border-radius:16px;padding:16px}.big{font-size:42px;font-weight:800}.gold{color:#f5c542}.teal{color:#2dd4bf}.muted{color:#93a4bb}canvas{width:100%;height:340px;background:#0b1220;border-radius:16px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #22314a;text-align:left}.warn{border-color:#8a6d1f}</style>
-<main><p><a href="../" style="color:#2dd4bf">← Smith Fleet HQ</a></p><h1>🚕 Tesla Robotaxi Ramp</h1><p class=sub>Texas authorized fleet · Florida / Tampa service · updated Dec 23, 2026 · Authorized ≠ cars taking fares</p>
+<title>Tesla Robotaxi Ramp — Texas · Florida · Tampa</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#eef3fb;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:
+ radial-gradient(900px 500px at 85% -10%,rgba(245,197,66,.16),transparent 60%),
+ radial-gradient(800px 520px at -10% 10%,rgba(45,212,191,.14),transparent 60%),
+ linear-gradient(180deg,#0a0f1a,#070b12 40%,#05080f)}
+main{max-width:1180px;margin:auto;padding:28px 20px 56px}
+a{color:#2dd4bf;text-decoration:none;font-weight:600}
+.eyebrow{letter-spacing:.22em;font-size:13px;font-weight:800;color:#f5c542;text-transform:uppercase;margin:18px 0 8px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:0;font-weight:900;letter-spacing:-.02em}
+h1 .gold{color:#f5c542}
+.sub{color:#9db0c9;font-size:18px;line-height:1.5;margin:14px 0 4px;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+ border:1px solid #243650;border-radius:22px;padding:22px;
+ box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.label{letter-spacing:.18em;font-size:13px;font-weight:800;color:#93a4bb;text-transform:uppercase}
+.big{font-size:60px;font-weight:900;line-height:1.05;letter-spacing:-.02em;margin:6px 0}
+.gold{color:#f5c542}.teal{color:#2dd4bf}.muted{color:#93a4bb}
+.pill{display:inline-block;padding:6px 14px;border-radius:999px;font-weight:800;font-size:16px;
+ background:rgba(45,212,191,.14);color:#2dd4bf;border:1px solid rgba(45,212,191,.45)}
+.pill.goldpill{background:rgba(245,197,66,.14);color:#f5c542;border-color:rgba(245,197,66,.5)}
+.detail{color:#b7c6dc;font-size:16px;line-height:1.55;margin-top:10px}
+.warn{border-color:#8a6d1f}
+h2{font-size:28px;margin:0 0 6px;font-weight:850;letter-spacing:-.01em}
+.legend{display:flex;gap:26px;flex-wrap:wrap;font-size:17px;font-weight:700;color:#c9d7ec;margin:12px 0 4px}
+.sw{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-4px;margin-right:9px}
+.sw.goldsw{background:linear-gradient(180deg,#ffd95e,#e8a90c)}
+.sw.tealsw{background:#2dd4bf;height:7px;border-radius:99px;vertical-align:middle}
+.chartwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;
+ background:radial-gradient(700px 340px at 80% 0%,rgba(245,197,66,.10),transparent 60%),#0a1120;
+ border:1px solid #1d2c46;margin-top:14px}
+.chartwrap svg{display:block;min-width:920px;width:100%;height:auto}
+.swipe{display:none;color:#93a4bb;font-size:15px;margin-top:10px;font-weight:600}
+@media(max-width:760px){.swipe{display:block}.big{font-size:52px}}
+.mixbar{display:flex;height:44px;border-radius:14px;overflow:hidden;margin:16px 0 10px;border:1px solid #243650}
+.mixbar .cy{background:linear-gradient(90deg,#e8a90c,#ffd95e);color:#191203;font-weight:900;
+ display:flex;align-items:center;padding:0 16px;font-size:19px;white-space:nowrap;transition:width .6s}
+.mixbar .my{background:linear-gradient(90deg,#155e63,#2dd4bf);color:#04201d;font-weight:900;
+ display:flex;align-items:center;justify-content:flex-end;padding:0 16px;font-size:19px;white-space:nowrap;transition:width .6s}
+ul{margin:12px 0;padding-left:22px;font-size:17px;line-height:1.65;color:#d5e1f2}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:18px;min-width:720px}
+td,th{padding:14px 12px;border-bottom:1px solid #22314a;text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+th{color:#93a4bb;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+td{font-variant-numeric:tabular-nums}
+.addchip{display:inline-block;min-width:86px;text-align:center;padding:6px 14px;border-radius:999px;
+ background:rgba(245,197,66,.15);border:1px solid rgba(245,197,66,.55);color:#ffd95e;font-weight:900;font-size:19px}
+.foot{color:#7e90ab;font-size:15px;line-height:1.6;margin-top:22px}
+svg text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.totlab{font-size:31px;font-weight:900;fill:#fff;paint-order:stroke;stroke:#070b12;stroke-width:7px;stroke-linejoin:round}
+.addlab{font-size:28px;font-weight:900;fill:#ffd95e}
+.addlab.last{fill:#191203}
+.datelab{font-size:25px;font-weight:800;fill:#a9bdd6}
+.gridlab{font-size:23px;font-weight:700;fill:#7288a6}
+.bar{filter:drop-shadow(0 6px 14px rgba(245,197,66,.35))}
+</style>
+<main>
+<p><a href="../">← Smith Fleet HQ</a></p>
+<div class=eyebrow>Texas DMV authorized fleet · Dec 23, 2026</div>
+<h1>Tesla Robotaxi Ramp<br>in <span class=gold>Texas</span></h1>
+<p class=sub>Active vehicles registered to Tesla Robotaxi, LLC. Authorized/registered fleet — not every car is taking fares yet. Florida and Tampa below.</p>
+
 <div class=grid>
-<div class=card><div class=muted>TEXAS TOTAL</div><div class=big id=txTotal>2,862</div><div class=teal id=txDelta>▲ 416 today (+17.0%)</div><div class=muted id=txChurn>Gross +730 · removed −314 · net +416</div></div>
-<div class=card><div class=muted>CYBERCAB</div><div class="big gold" id=txCyber>2,128</div><div>74.4% · ▲ 416 today</div></div>
-<div class=card><div class=muted>MODEL Y</div><div class=big id=txY>734</div><div>25.6% · flat today</div></div>
-<div class="card warn"><div class=muted>FLORIDA / TAMPA COUNT</div><div class=big id=flTotal>589</div><div>589 as of Dec 9 FLHSMV records (215 Cybercab + 374 Model Y). No state AV registry; stale after Dec 10. Tampa: 47 Model Y in service Dec 23 tracker, 0 Cybercab observed.</div></div>
+ <div class=card><div class=label>Texas total</div><div class=big id=txTotal>2,862</div>
+  <span class=pill id=txDelta>▲ 416 today · +17.0%</span>
+  <div class=detail id=txChurn>Gross +730 · removed −314 · net +416</div></div>
+ <div class=card><div class=label>Cybercab</div><div class="big gold" id=txCyber>2,128</div>
+  <span class="pill goldpill">74.4% of fleet · ▲ 416</span>
+  <div class=detail>All of the recent growth is Cybercab.</div></div>
+ <div class=card><div class=label>Model Y</div><div class=big id=txY>734</div>
+  <span class=pill>25.6% · flat</span>
+  <div class=detail>Model Y count has held at 734 since Nov 17.</div></div>
+ <div class="card warn"><div class=label>Florida · as of Dec 9</div><div class=big id=flTotal>589</div>
+  <span class="pill goldpill">215 Cybercab · 374 Model Y</span>
+  <div class=detail>FLHSMV records extract — Florida has no AV registry, so this goes stale. Tampa: 47 Model Y in service (Dec 23 tracker), 0 Cybercab observed.</div></div>
 </div>
-<div class=card><h2>Texas cumulative fleet + adds between checks</h2><canvas id=c width=1000 height=340></canvas><p class=muted>Bars = Cybercab adds since prior check (not always 1 day). Line = total authorized. Source: TxDMV registry Tesla Robotaxi LLC, VIN-decoded model split; Dec 23 via @kingjackox23.</p></div>
+
+<div class=card>
+ <h2>Cumulative fleet &amp; adds between checks</h2>
+ <div class=legend>
+  <span><span class="sw goldsw"></span>Added since prior check</span>
+  <span><span class="sw tealsw"></span>Cumulative total authorized</span>
+ </div>
+ <div class=chartwrap><svg id=chart viewBox="0 0 1240 700" role=img aria-label="Texas Robotaxi cumulative fleet line with gold bars for adds between checks"></svg></div>
+ <div class=swipe>Swipe the chart sideways — labels stay big on purpose →</div>
+ <p class=detail>Gold pills are the net adds since the prior check (checks are not always one day apart). White numbers on the line are the running Texas total. Source: TxDMV registry, Tesla Robotaxi LLC, VIN-decoded model split.</p>
+ <div class=label style="margin-top:20px">Fleet mix today</div>
+ <div class=mixbar><div class=cy id=mixCy style="width:74.4%">Cybercab 74.4%</div><div class=my id=mixMy style="width:25.6%">Model Y 25.6%</div></div>
+</div>
+
 <div class=grid>
-<div class=card><h2>Tampa watch</h2><ul><li>Jul 2026: Tampa service expansion reported</li><li>Nov 30, 2026: 48-stall private Robotaxi charging hub permit filed, 4636 N Dale Mabry Hwy (Westshore)</li><li>Dec 7: Urban Design approved; electrical/natural-resources due Dec 30</li><li>Count: not public — track permits, hub stalls, geofence, sightings instead</li></ul></div>
-<div class=card><h2>Geofence / launch timeline</h2><ul id=geo></ul><p class=muted>Last expansion entries seeded; full history pending verification.</p></div>
+ <div class=card><h2>Tampa watch</h2><ul>
+  <li><b>Jul 21, 2026</b> — Tampa service live, ~24 sq mi (West Tampa / Seminole Heights to Waters Ave)</li>
+  <li><b>Nov 30, 2026</b> — 48-stall private Robotaxi charging hub permit filed, 4636 N Dale Mabry Hwy (Westshore)</li>
+  <li><b>Dec 7</b> — Urban Design approved; electrical / natural-resources reviews due Dec 30</li>
+  <li>No official Tampa fleet count exists — track permits, hub stalls, geofence and sightings instead</li></ul></div>
+ <div class=card><h2>Geofence expansions</h2><ul id=geo></ul>
+  <p class=detail>Latest: Austin Dec 2 → ~690 sq mi · Miami Dec 7 → ~125 sq mi. Tampa: no confirmed expansion since launch.</p></div>
 </div>
-<div class=card><h2>Daily / check log — Texas</h2><table id=t><tr><th>Date</th><th>Cybercab</th><th>Model Y</th><th>Total</th><th>Added</th><th>Mix</th></tr></table></div>
+
+<div class=card><h2>Check log — Texas</h2>
+ <div class=tablewrap><table id=t></table></div>
+</div>
+<p class=foot>Texas counts poll the TxDMV TxMCCS roster for Tesla Robotaxi, LLC and diff VIN snapshots daily; “added” means first seen in that snapshot. Florida count is an FLHSMV records extract dated Dec 9, 2026 — never read it as today’s number.</p>
 </main>
 <script>
 const FALLBACK=[["2026-10-28",573,507],["2026-11-17",773,734],["2026-11-25",822,734],["2026-11-26",1107,734],["2026-12-03",1224,734],["2026-12-12",1561,734],["2026-12-18",1613,734],["2026-12-21",1712,734],["2026-12-23",2128,734]];
-const GEO_FALLBACK=[["2026-09-03","Austin Cybercab launch"],["2026-11-19","Dallas Cybercab rides reported"],["2026-12-10","Miami Cybercab rides reported"]];
+const GEO_FALLBACK=[["2026-10-26","Houston → ~254 sq mi"],["2026-11-02","Fort Worth launch ~143 sq mi"],["2026-11-09","San Antonio launch ~275 sq mi"],["2026-11-25","Dallas → ~150 sq mi"],["2026-12-02","Austin → ~690 sq mi (latest TX)"],["2026-12-07","Miami → ~125 sq mi incl. Miami Beach (latest FL)"]];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtD=d=>{const p=d.split("-");return MON[+p[1]-1]+" "+(+p[2])};
+const NS="http://www.w3.org/2000/svg";
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const txt=(x,y,s,cls,anchor)=>{const t=el("text",{x,y,"text-anchor":anchor||"middle",class:cls});t.textContent=s;return t};
+
+function drawChart(S){
+  const svg=document.getElementById('chart');svg.innerHTML="";
+  const W=1240,H=700,L=96,R=56,T=96,B=104,pw=W-L-R,ph=H-T-B,base=T+ph;
+  const maxT=Math.max(3200,...S.map(s=>s[1]+s[2])*1.08);
+  const nice=Math.ceil(maxT/1000)*1000;
+  const x=i=>L+pw*(S.length===1?.5:i/(S.length-1));
+  const y=v=>base-(v/nice)*ph;
+  const defs=el("defs",{});
+  defs.innerHTML=
+   '<linearGradient id=goldg x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#ffd95e"/><stop offset=1 stop-color="#d99406"/></linearGradient>'+
+   '<linearGradient id=areag x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#2dd4bf" stop-opacity=".38"/><stop offset=1 stop-color="#2dd4bf" stop-opacity="0"/></linearGradient>';
+  svg.appendChild(defs);
+  for(let v=0;v<=nice;v+=1000){
+    svg.appendChild(el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v?"#22314a":"#33465f","stroke-width":v?1.5:2.5,"stroke-dasharray":v?"5 7":""}));
+    svg.appendChild(txt(L-16,y(v)+8,v?v.toLocaleString():"0","gridlab","end"));
+  }
+  const totals=S.map(s=>s[1]+s[2]);
+  // area + line
+  let area="M"+x(0)+" "+base;
+  totals.forEach((t,i)=>area+=" L"+x(i)+" "+y(t));
+  area+=" L"+x(S.length-1)+" "+base+" Z";
+  svg.appendChild(el("path",{d:area,fill:"url(#areag)"}));
+  // bars + add pills (drawn before line so line stays on top)
+  S.forEach((s,i)=>{
+    if(!i)return;
+    const add=totals[i]-totals[i-1],bh=Math.max(8,(Math.max(0,add)/nice)*ph),bw=74;
+    svg.appendChild(el("rect",{x:x(i)-bw/2,y:base-bh,width:bw,height:bh,rx:13,fill:"url(#goldg)",class:"bar"}));
+    const label=(add>=0?"+":"")+add.toLocaleString(),pw2=Math.max(104,label.length*21+34),last=i===S.length-1;
+    svg.appendChild(el("rect",{x:x(i)-pw2/2,y:base-bh-64,width:pw2,height:48,rx:24,
+      fill:last?"#f5c542":"rgba(10,17,32,.92)",stroke:"#f5c542","stroke-width":2.5}));
+    svg.appendChild(txt(x(i),base-bh-30,label,"addlab"+(last?" last":"")));
+  });
+  let line="";totals.forEach((t,i)=>line+=(i?" L":"M")+x(i)+" "+y(t));
+  svg.appendChild(el("path",{d:line,fill:"none",stroke:"#2dd4bf","stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round"}));
+  S.forEach((s,i)=>{
+    const last=i===S.length-1;
+    if(last)svg.appendChild(el("circle",{cx:x(i),cy:y(totals[i]),r:26,fill:"rgba(245,197,66,.22)"}));
+    svg.appendChild(el("circle",{cx:x(i),cy:y(totals[i]),r:last?14:11,fill:last?"#f5c542":"#0a1120",stroke:last?"#fff":"#2dd4bf","stroke-width":5}));
+    svg.appendChild(txt(x(i),y(totals[i])-30,totals[i].toLocaleString(),"totlab"));
+    svg.appendChild(txt(x(i),base+46,fmtD(s[0]),"datelab"));
+  });
+  svg.appendChild(txt(L,44,"TEXAS AUTHORIZED FLEET","gridlab","start"));
+  svg.appendChild(txt(W-R,44,"+"+Math.max(...totals.slice(1).map((t,i)=>t-totals[i]))+" biggest jump","addlab","end"));
+}
+
 function render(S,geoList){
-  const t=document.getElementById('t'),geo=document.getElementById('geo'),c=document.getElementById('c');
-  t.innerHTML='<tr><th>Date</th><th>Cybercab</th><th>Model Y</th><th>Total</th><th>Added</th><th>Mix</th></tr>';
-  let prev=null;for(const [d,cy,y] of S){let tot=cy+y,add=prev!==null?tot-prev:"—";prev=tot;t.innerHTML+=`<tr><td>${d}</td><td>${cy.toLocaleString()}</td><td>${y.toLocaleString()}</td><td>${tot.toLocaleString()}</td><td>${add}</td><td>${(100*cy/tot).toFixed(1)}% Cybercab</td></tr>`}
-  geo.innerHTML=geoList.map(x=>`<li><b>${x[0]}</b> ${x[1]}</li>`).join("");
-  const x=c.getContext("2d"),W=1000,H=340,P=50,max=Math.max(3000,...S.map(s=>s[1]+s[2])),bw=(W-2*P)/S.length;
-  x.clearRect(0,0,W,H);
-  x.strokeStyle="#334155";for(let i=0;i<=3;i++){let yy=H-P-i*(H-2*P)/3;x.beginPath();x.moveTo(P,yy);x.lineTo(W-P,yy);x.stroke();x.fillStyle="#93a4bb";x.fillText(Math.round(max*i/3),8,yy)}
-  S.forEach((s,i)=>{let tot=s[1]+s[2],add=i?tot-(S[i-1][1]+S[i-1][2]):0,bh=Math.max(0,add)/max*(H-2*P);x.fillStyle="#f5c542";x.fillRect(P+i*bw+8,H-P-bh,bw-16,bh);x.fillStyle="#e8eef7";x.fillText("+"+add,P+i*bw+8,H-P-bh-6);x.fillText(s[0].slice(5),P+i*bw+8,H-18)});
-  x.strokeStyle="#2dd4bf";x.lineWidth=3;x.beginPath();S.forEach((s,i)=>{let tot=s[1]+s[2],px=P+i*bw+bw/2,py=H-P-tot/max*(H-2*P);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+  const t=document.getElementById('t'),geo=document.getElementById('geo');
+  t.innerHTML='<tr><th>Date</th><th>Cybercab</th><th>Model Y</th><th>Total</th><th>Added</th><th>Cybercab mix</th></tr>';
+  let prev=null;
+  for(const [d,cy,my] of S){
+    const tot=cy+my,add=prev!==null?tot-prev:null;prev=tot;
+    t.innerHTML+=`<tr><td><b>${fmtD(d)}</b> <span class=muted>${d.slice(0,4)}</span></td><td class=gold><b>${cy.toLocaleString()}</b></td><td>${my.toLocaleString()}</td><td><b>${tot.toLocaleString()}</b></td><td>${add===null?'<span class=muted>—</span>':`<span class=addchip>${add>=0?"+":""}${add.toLocaleString()}</span>`}</td><td>${(100*cy/tot).toFixed(1)}%</td></tr>`;
+  }
+  geo.innerHTML=geoList.map(g=>`<li><b>${fmtD(g[0])}</b> — ${g[1]}</li>`).join("");
+  drawChart(S);
 }
 render(FALLBACK,GEO_FALLBACK);
 fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
   const snaps=(d.texas?.snapshots||[]).filter(s=>s.cybercab!=null&&s.modely!=null);
   if(snaps.length){
     render(snaps.map(s=>[s.date,s.cybercab,s.modely]),
-           (d.geofence||[]).map(g=>[g.date,g.place]));
+           (d.geofence||[]).filter(g=>/^\d{4}-/.test(g.date)).slice(-6).map(g=>[g.date,g.place]));
     const last=snaps[snaps.length-1],prev=snaps[snaps.length-2];
     const tot=last.cybercab+last.modely,net=prev?tot-(prev.cybercab+prev.modely):0;
-    document.getElementById('txTotal').textContent=tot.toLocaleString();
-    document.getElementById('txCyber').textContent=last.cybercab.toLocaleString();
-    document.getElementById('txY').textContent=last.modely.toLocaleString();
-    document.getElementById('txDelta').textContent=`▲ ${net.toLocaleString()} net (${last.date})`;
+    const pct=prev?((net/(prev.cybercab+prev.modely))*100).toFixed(1):"0";
+    txTotal.textContent=tot.toLocaleString();
+    txCyber.textContent=last.cybercab.toLocaleString();
+    txY.textContent=last.modely.toLocaleString();
+    txDelta.textContent=`▲ ${net.toLocaleString()} net · +${pct}% (${fmtD(last.date)})`;
+    const cyPct=(100*last.cybercab/tot).toFixed(1),myPct=(100*last.modely/tot).toFixed(1);
+    mixCy.style.width=cyPct+"%";mixCy.textContent=`Cybercab ${cyPct}%`;
+    mixMy.style.width=myPct+"%";mixMy.textContent=`Model Y ${myPct}%`;
     const ch=d.texas?.dec23_churn;
-    if(ch)document.getElementById('txChurn').textContent=`Gross +${ch.gross_added.toLocaleString()} · removed −${ch.removed.toLocaleString()} · net +${ch.net.toLocaleString()}`;
+    if(ch)txChurn.textContent=`Gross +${ch.gross_added.toLocaleString()} · removed −${ch.removed.toLocaleString()} · net +${ch.net.toLocaleString()}`;
   }
-  if(d.florida?.total!=null)document.getElementById('flTotal').textContent=d.florida.total.toLocaleString();
+  if(d.florida?.total!=null)flTotal.textContent=d.florida.total.toLocaleString();
 }).catch(()=>{/* static fallback numbers above remain */});
 </script>
