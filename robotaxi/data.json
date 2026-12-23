@@ -1,0 +1,218 @@
+{
+ "florida": {
+  "cybercab_public": "Miami Dec 10 2026 reported",
+  "note": "FS 316.85: no state AV permit / no public VIN registry. Fleet count NOT published - do not show zero.",
+  "registry": null,
+  "service": [
+   "Miami",
+   "Orlando",
+   "Tampa"
+  ],
+  "service_since": "2026-07 (Tampa/Orlando expansion alongside Miami, reported)",
+  "geofence_sqmi": {
+   "Miami": 124.6,
+   "Orlando": 26.2,
+   "Tampa": 23.6
+  },
+  "as_of": "2026-12-09 extract posted Dec 10",
+  "total": 589,
+  "cybercab": 215,
+  "modely": 374,
+  "history": [
+   [
+    "2026-10-15",
+    155
+   ],
+   [
+    "2026-10-16",
+    168
+   ],
+   [
+    "2026-10-27",
+    191
+   ],
+   [
+    "2026-11-18",
+    234
+   ],
+   [
+    "2026-12-10",
+    589
+   ]
+  ]
+ },
+ "geofence": [
+  {
+   "date": "2025-06-22",
+   "place": "Austin launch ~20 sq mi"
+  },
+  {
+   "date": "2026-04-18",
+   "place": "Dallas ~31 + Houston ~25 launch"
+  },
+  {
+   "date": "2026-07-03",
+   "place": "Miami launch ~31"
+  },
+  {
+   "date": "2026-07-21",
+   "place": "Tampa ~24 + Orlando ~26 launch"
+  },
+  {
+   "date": "2026-10-26",
+   "place": "Houston -> ~254"
+  },
+  {
+   "date": "2026-11-02",
+   "place": "Fort Worth launch ~143"
+  },
+  {
+   "date": "2026-11-09",
+   "place": "San Antonio launch ~275; Austin -> ~443"
+  },
+  {
+   "date": "2026-11-25",
+   "place": "Dallas -> ~150"
+  },
+  {
+   "date": "2026-12-02",
+   "place": "Austin -> ~690 (latest TX expansion)"
+  },
+  {
+   "date": "2026-12-07",
+   "place": "Miami -> ~125 incl Miami Beach (latest FL expansion)"
+  },
+  {
+   "date": "planned",
+   "place": "Las Vegas, Jacksonville, Phoenix - no dates"
+  }
+ ],
+ "tampa": {
+  "count": null,
+  "note": "No public Tampa registration count.",
+  "proxies": [
+   {
+    "date": "2026-07",
+    "event": "Tesla Robotaxi Tampa service expansion reported"
+   },
+   {
+    "date": "2026-11-30",
+    "event": "Permit BLD-27-0529789 filed: 48-stall private Robotaxi charging hub, 4636 N Dale Mabry Hwy, Westshore"
+   },
+   {
+    "date": "2026-12-07",
+    "event": "Urban Design review approved; other reviews open, electrical/natural resources due Dec 30"
+   }
+  ],
+  "geofence_sqmi": 24,
+  "registered_modely_dec9": 43,
+  "registered_cybercab_dec9": 0,
+  "in_service_dec23_tracker": {
+   "modely": 47,
+   "cybercab_observed": 0
+  }
+ },
+ "texas": {
+  "snapshots": [
+   {
+    "cybercab": null,
+    "date": "2026-05-31",
+    "modely": null,
+    "note": "end May",
+    "total": 42
+   },
+   {
+    "cybercab": 45,
+    "date": "2026-09-03",
+    "modely": null,
+    "note": "Austin Cybercab launch reported",
+    "total": null
+   },
+   {
+    "cybercab": 169,
+    "date": "2026-10-08",
+    "modely": null,
+    "total": null
+   },
+   {
+    "cybercab": 319,
+    "date": "2026-10-09",
+    "modely": null,
+    "total": null
+   },
+   {
+    "cybercab": 463,
+    "date": "2026-10-25",
+    "modely": null,
+    "total": null
+   },
+   {
+    "cybercab": 573,
+    "date": "2026-10-28",
+    "modely": 507,
+    "total": 1080
+   },
+   {
+    "cybercab": 773,
+    "date": "2026-11-17",
+    "modely": 734,
+    "note": "+200 Cybercab that day",
+    "total": 1507
+   },
+   {
+    "cybercab": 822,
+    "date": "2026-11-25",
+    "modely": 734,
+    "total": 1556
+   },
+   {
+    "cybercab": 1107,
+    "date": "2026-11-26",
+    "modely": 734,
+    "note": "+285",
+    "total": 1841
+   },
+   {
+    "cybercab": 1224,
+    "date": "2026-12-03",
+    "modely": 734,
+    "total": 1958
+   },
+   {
+    "cybercab": 1561,
+    "date": "2026-12-12",
+    "modely": 734,
+    "note": "+337 logged Dec 11",
+    "total": 2295
+   },
+   {
+    "cybercab": 1613,
+    "date": "2026-12-18",
+    "modely": 734,
+    "note": "+52",
+    "total": 2347
+   },
+   {
+    "cybercab": 1712,
+    "date": "2026-12-21",
+    "modely": 734,
+    "note": "+99 weekend",
+    "total": 2446
+   },
+   {
+    "cybercab": 2128,
+    "date": "2026-12-23",
+    "modely": 734,
+    "note": "+416 today per @kingjackox23 / Sawyer Merritt",
+    "total": 2862
+   }
+  ],
+  "source": "TxDMV Automated Vehicle Authorization Registry, Tesla Robotaxi LLC AV8313426653583; VINs decoded for model split. Authorized != in paid service.",
+  "dec23_churn": {
+   "gross_added": 730,
+   "removed": 314,
+   "net": 416
+  }
+ },
+ "updated": "2026-12-23"
+}

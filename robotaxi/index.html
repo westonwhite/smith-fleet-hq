@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Robotaxi Tracker</title>
+<style>body{margin:0;background:#070b12;color:#e8eef7;font-family:system-ui}main{max-width:1100px;margin:auto;padding:20px}h1{margin:0}.sub{color:#93a4bb}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}.card{background:#101826;border:1px solid #22314a;border-radius:16px;padding:16px}.big{font-size:42px;font-weight:800}.gold{color:#f5c542}.teal{color:#2dd4bf}.muted{color:#93a4bb}canvas{width:100%;height:340px;background:#0b1220;border-radius:16px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #22314a;text-align:left}.warn{border-color:#8a6d1f}</style>
+<main><p><a href="../" style="color:#2dd4bf">← Smith Fleet HQ</a></p><h1>🚕 Tesla Robotaxi Ramp</h1><p class=sub>Texas authorized fleet · Florida / Tampa service · updated Dec 23, 2026 · Authorized ≠ cars taking fares</p>
+<div class=grid>
+<div class=card><div class=muted>TEXAS TOTAL</div><div class=big id=txTotal>2,862</div><div class=teal id=txDelta>▲ 416 today (+17.0%)</div><div class=muted id=txChurn>Gross +730 · removed −314 · net +416</div></div>
+<div class=card><div class=muted>CYBERCAB</div><div class="big gold" id=txCyber>2,128</div><div>74.4% · ▲ 416 today</div></div>
+<div class=card><div class=muted>MODEL Y</div><div class=big id=txY>734</div><div>25.6% · flat today</div></div>
+<div class="card warn"><div class=muted>FLORIDA / TAMPA COUNT</div><div class=big id=flTotal>589</div><div>589 as of Dec 9 FLHSMV records (215 Cybercab + 374 Model Y). No state AV registry; stale after Dec 10. Tampa: 47 Model Y in service Dec 23 tracker, 0 Cybercab observed.</div></div>
+</div>
+<div class=card><h2>Texas cumulative fleet + adds between checks</h2><canvas id=c width=1000 height=340></canvas><p class=muted>Bars = Cybercab adds since prior check (not always 1 day). Line = total authorized. Source: TxDMV registry Tesla Robotaxi LLC, VIN-decoded model split; Dec 23 via @kingjackox23.</p></div>
+<div class=grid>
+<div class=card><h2>Tampa watch</h2><ul><li>Jul 2026: Tampa service expansion reported</li><li>Nov 30, 2026: 48-stall private Robotaxi charging hub permit filed, 4636 N Dale Mabry Hwy (Westshore)</li><li>Dec 7: Urban Design approved; electrical/natural-resources due Dec 30</li><li>Count: not public — track permits, hub stalls, geofence, sightings instead</li></ul></div>
+<div class=card><h2>Geofence / launch timeline</h2><ul id=geo></ul><p class=muted>Last expansion entries seeded; full history pending verification.</p></div>
+</div>
+<div class=card><h2>Daily / check log — Texas</h2><table id=t><tr><th>Date</th><th>Cybercab</th><th>Model Y</th><th>Total</th><th>Added</th><th>Mix</th></tr></table></div>
+</main>
+<script>
+const FALLBACK=[["2026-10-28",573,507],["2026-11-17",773,734],["2026-11-25",822,734],["2026-11-26",1107,734],["2026-12-03",1224,734],["2026-12-12",1561,734],["2026-12-18",1613,734],["2026-12-21",1712,734],["2026-12-23",2128,734]];
+const GEO_FALLBACK=[["2026-09-03","Austin Cybercab launch"],["2026-11-19","Dallas Cybercab rides reported"],["2026-12-10","Miami Cybercab rides reported"]];
+function render(S,geoList){
+  const t=document.getElementById('t'),geo=document.getElementById('geo'),c=document.getElementById('c');
+  t.innerHTML='<tr><th>Date</th><th>Cybercab</th><th>Model Y</th><th>Total</th><th>Added</th><th>Mix</th></tr>';
+  let prev=null;for(const [d,cy,y] of S){let tot=cy+y,add=prev!==null?tot-prev:"—";prev=tot;t.innerHTML+=`<tr><td>${d}</td><td>${cy.toLocaleString()}</td><td>${y.toLocaleString()}</td><td>${tot.toLocaleString()}</td><td>${add}</td><td>${(100*cy/tot).toFixed(1)}% Cybercab</td></tr>`}
+  geo.innerHTML=geoList.map(x=>`<li><b>${x[0]}</b> ${x[1]}</li>`).join("");
+  const x=c.getContext("2d"),W=1000,H=340,P=50,max=Math.max(3000,...S.map(s=>s[1]+s[2])),bw=(W-2*P)/S.length;
+  x.clearRect(0,0,W,H);
+  x.strokeStyle="#334155";for(let i=0;i<=3;i++){let yy=H-P-i*(H-2*P)/3;x.beginPath();x.moveTo(P,yy);x.lineTo(W-P,yy);x.stroke();x.fillStyle="#93a4bb";x.fillText(Math.round(max*i/3),8,yy)}
+  S.forEach((s,i)=>{let tot=s[1]+s[2],add=i?tot-(S[i-1][1]+S[i-1][2]):0,bh=Math.max(0,add)/max*(H-2*P);x.fillStyle="#f5c542";x.fillRect(P+i*bw+8,H-P-bh,bw-16,bh);x.fillStyle="#e8eef7";x.fillText("+"+add,P+i*bw+8,H-P-bh-6);x.fillText(s[0].slice(5),P+i*bw+8,H-18)});
+  x.strokeStyle="#2dd4bf";x.lineWidth=3;x.beginPath();S.forEach((s,i)=>{let tot=s[1]+s[2],px=P+i*bw+bw/2,py=H-P-tot/max*(H-2*P);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();
+}
+render(FALLBACK,GEO_FALLBACK);
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  const snaps=(d.texas?.snapshots||[]).filter(s=>s.cybercab!=null&&s.modely!=null);
+  if(snaps.length){
+    render(snaps.map(s=>[s.date,s.cybercab,s.modely]),
+           (d.geofence||[]).map(g=>[g.date,g.place]));
+    const last=snaps[snaps.length-1],prev=snaps[snaps.length-2];
+    const tot=last.cybercab+last.modely,net=prev?tot-(prev.cybercab+prev.modely):0;
+    document.getElementById('txTotal').textContent=tot.toLocaleString();
+    document.getElementById('txCyber').textContent=last.cybercab.toLocaleString();
+    document.getElementById('txY').textContent=last.modely.toLocaleString();
+    document.getElementById('txDelta').textContent=`▲ ${net.toLocaleString()} net (${last.date})`;
+    const ch=d.texas?.dec23_churn;
+    if(ch)document.getElementById('txChurn').textContent=`Gross +${ch.gross_added.toLocaleString()} · removed −${ch.removed.toLocaleString()} · net +${ch.net.toLocaleString()}`;
+  }
+  if(d.florida?.total!=null)document.getElementById('flTotal').textContent=d.florida.total.toLocaleString();
+}).catch(()=>{/* static fallback numbers above remain */});
+</script>
