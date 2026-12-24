@@ -205,6 +205,16 @@
     "modely": 734,
     "note": "+416 today per @kingjackox23 / Sawyer Merritt",
     "total": 2862
+   },
+   {
+    "cybercab": 2128,
+    "date": "2026-12-24",
+    "modely": 734,
+    "note": "TxDMV roster snapshot; gross +0, removed 0, net +0 vs 2026-12-23",
+    "total": 2862,
+    "gross_added": 0,
+    "removed": 0,
+    "net": 0
    }
   ],
   "source": "TxDMV Automated Vehicle Authorization Registry, Tesla Robotaxi LLC AV8313426653583; VINs decoded for model split. Authorized != in paid service.",
@@ -214,5 +224,5 @@
    "net": 416
   }
  },
- "updated": "2026-12-23"
+ "updated": "2026-12-24"
 }

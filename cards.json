@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "cards": [
     {
       "id": "robotaxi-texas",
       "type": "metric_link",
       "title": "Robotaxi Texas",
       "value": "2,862",
-      "subtitle": "2,128 Cybercab + 734 Model Y \u00b7 net +416 Dec 23, 2026",
+      "subtitle": "2,128 Cybercab + 734 Model Y \u00b7 net +0 Dec 24, 2026",
       "url": "https://westonwhite.github.io/smith-fleet-hq/robotaxi/",
       "href": "https://westonwhite.github.io/smith-fleet-hq/robotaxi/"
     }
