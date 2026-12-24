@@ -61,7 +61,7 @@ svg text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 </style>
 <main>
 <p><a href="../">← Smith Fleet HQ</a></p>
-<div class=eyebrow>Texas DMV authorized fleet · Dec 23, 2026</div>
+<div class=eyebrow id=txDate>Texas DMV authorized fleet · Dec 23, 2026</div>
 <h1>Tesla Robotaxi Ramp<br>in <span class=gold>Texas</span></h1>
 <p class=sub>Active vehicles registered to Tesla Robotaxi, LLC. Authorized/registered fleet — not every car is taking fares yet. Florida and Tampa below.</p>
 
@@ -70,7 +70,7 @@ svg text{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
   <span class=pill id=txDelta>▲ 416 today · +17.0%</span>
   <div class=detail id=txChurn>Gross +730 · removed −314 · net +416</div></div>
  <div class=card><div class=label>Cybercab</div><div class="big gold" id=txCyber>2,128</div>
-  <span class="pill goldpill">74.4% of fleet · ▲ 416</span>
+  <span class="pill goldpill" id=txCyberPill>74.4% of fleet · ▲ 416</span>
   <div class=detail>All of the recent growth is Cybercab.</div></div>
  <div class=card><div class=label>Model Y</div><div class=big id=txY>734</div>
   <span class=pill>25.6% · flat</span>
@@ -185,12 +185,15 @@ fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status
     txTotal.textContent=tot.toLocaleString();
     txCyber.textContent=last.cybercab.toLocaleString();
     txY.textContent=last.modely.toLocaleString();
-    txDelta.textContent=`▲ ${net.toLocaleString()} net · +${pct}% (${fmtD(last.date)})`;
+    txDelta.textContent=`${net>=0?"▲":"▼"} ${net>=0?"+":""}${net.toLocaleString()} net · ${net>=0?"+":""}${pct}% (${fmtD(last.date)})`;
+    txDate.textContent=`Texas DMV authorized fleet · ${fmtD(last.date)}, ${last.date.slice(0,4)}`;
+    const cyNet=prev?last.cybercab-prev.cybercab:0;
+    txCyberPill.textContent=`${(100*last.cybercab/tot).toFixed(1)}% of fleet · ${cyNet>=0?"▲ +":"▼ "}${cyNet.toLocaleString()}`;
     const cyPct=(100*last.cybercab/tot).toFixed(1),myPct=(100*last.modely/tot).toFixed(1);
     mixCy.style.width=cyPct+"%";mixCy.textContent=`Cybercab ${cyPct}%`;
     mixMy.style.width=myPct+"%";mixMy.textContent=`Model Y ${myPct}%`;
-    const ch=d.texas?.dec23_churn;
-    if(ch)txChurn.textContent=`Gross +${ch.gross_added.toLocaleString()} · removed −${ch.removed.toLocaleString()} · net +${ch.net.toLocaleString()}`;
+    const ch=(last.gross_added!=null)?last:d.texas?.dec23_churn;
+    if(ch)txChurn.textContent=`Gross +${ch.gross_added.toLocaleString()} · removed −${ch.removed.toLocaleString()} · net ${ch.net>=0?"+":""}${ch.net.toLocaleString()} vs ${prev?fmtD(prev.date):"prior"}`;
   }
   if(d.florida?.total!=null)flTotal.textContent=d.florida.total.toLocaleString();
 }).catch(()=>{/* static fallback numbers above remain */});
