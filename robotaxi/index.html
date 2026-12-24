@@ -120,7 +120,7 @@ const txt=(x,y,s,cls,anchor)=>{const t=el("text",{x,y,"text-anchor":anchor||"mid
 function drawChart(S){
   const svg=document.getElementById('chart');svg.innerHTML="";
   const W=1240,H=700,L=96,R=56,T=96,B=104,pw=W-L-R,ph=H-T-B,base=T+ph;
-  const maxT=Math.max(3200,...S.map(s=>s[1]+s[2])*1.08);
+  const maxT=Math.max(3200,...S.map(s=>(s[1]+s[2])*1.08));
   const nice=Math.ceil(maxT/1000)*1000;
   const x=i=>L+pw*(S.length===1?.5:i/(S.length-1));
   const y=v=>base-(v/nice)*ph;
